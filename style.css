@@ -1,0 +1,580 @@
+/* ========================
+   ПЕРЕМЕННЫЕ
+======================== */
+
+:root {
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --grey:  #f2f2f2;
+  --text-grey: #888888;
+}
+
+/* ========================
+   СБРОС
+======================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--white);
+  color: var(--black);
+  overflow-x: hidden;
+}
+
+/* ========================
+   ПЛЕЙСХОЛДЕРЫ
+   Вместо реальных фото
+======================== */
+
+.placeholder {
+  background-color: var(--grey);
+  display: block;
+}
+
+.placeholder-tall {
+  width: 280px;
+  height: 420px;
+}
+
+.placeholder-medium {
+  width: 220px;
+  height: 300px;
+}
+
+.placeholder-square {
+  width: 300px;
+  height: 300px;
+}
+
+.placeholder-small {
+  width: 180px;
+  height: 180px;
+  margin-top: 16px;
+}
+
+.placeholder-run {
+  width: 160px;
+  height: 100px;
+}
+
+.placeholder-gallery-big {
+  width: 400px;
+  height: 500px;
+  flex-shrink: 0;
+}
+
+.placeholder-gallery-mid {
+  width: 300px;
+  height: 500px;
+  flex-shrink: 0;
+}
+
+.placeholder-gallery-small {
+  width: 200px;
+  height: 240px;
+}
+
+/* ========================
+   НАВИГАЦИЯ
+======================== */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 40px;
+  background-color: var(--white);
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.nav-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-right {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+}
+
+.nav-left a,
+.nav-right a {
+  text-decoration: none;
+  color: var(--black);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  transition: color 0.2s;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+  color: var(--text-grey);
+}
+
+.nav-logo a {
+  text-decoration: none;
+  color: var(--black);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+  text-align: center;
+  display: block;
+  line-height: 1;
+}
+
+/* ========================
+   HERO
+======================== */
+
+.hero {
+  min-height: 100vh;
+  padding: 140px 40px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--text-grey);
+}
+
+.hero-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.hero-img-left {
+  padding-top: 60px;
+  flex-shrink: 0;
+}
+
+.hero-title-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 180px;
+  line-height: 0.85;
+  letter-spacing: -4px;
+  color: var(--black);
+}
+
+.hero-img-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 160px;
+  flex-shrink: 0;
+}
+
+.hero-desc {
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  color: var(--text-grey);
+  max-width: 220px;
+  text-align: justify;
+}
+
+/* ========================
+   О НАС
+======================== */
+
+.about {
+  padding: 100px 40px;
+  position: relative;
+}
+
+.about-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--text-grey);
+  margin-bottom: 60px;
+}
+
+.about-inner {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+.about-left {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.about-right {
+  flex: 1;
+  padding-top: 20px;
+}
+
+.about-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 96px;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  color: var(--black);
+  margin-bottom: 40px;
+}
+
+.about-text {
+  font-size: 13px;
+  letter-spacing: 2px;
+  line-height: 2;
+  color: var(--black);
+  text-align: justify;
+  max-width: 600px;
+  margin-bottom: 60px;
+}
+
+.about-stats {
+  display: flex;
+  gap: 60px;
+  border-top: 1px solid #e8e8e8;
+  padding-top: 40px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--black);
+}
+
+.stat-desc {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-grey);
+}
+
+/* ========================
+   ЗАБЕГИ
+======================== */
+
+.runs {
+  padding: 100px 40px;
+  background-color: var(--grey);
+}
+
+.runs-header {
+  margin-bottom: 60px;
+}
+
+.runs-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--text-grey);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.runs-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 96px;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--black);
+}
+
+.runs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.run-item {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 32px 0;
+  border-bottom: 1px solid #d8d8d8;
+  transition: padding-left 0.3s;
+}
+
+.run-item:first-child {
+  border-top: 1px solid #d8d8d8;
+}
+
+.run-item:hover {
+  padding-left: 16px;
+}
+
+.run-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.run-day {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--black);
+}
+
+.run-month {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-grey);
+}
+
+.run-info {
+  flex: 1;
+}
+
+.run-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+
+.run-details {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-grey);
+}
+
+.run-img {
+  flex-shrink: 0;
+}
+
+/* ========================
+   ГАЛЕРЕЯ
+======================== */
+
+.gallery {
+  padding: 100px 40px;
+}
+
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+
+.gallery-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 96px;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--black);
+}
+
+.gallery-desc {
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  color: var(--text-grey);
+  max-width: 300px;
+  text-align: justify;
+}
+
+.gallery-grid {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.gallery-col-small {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ========================
+   КОНТАКТЫ
+======================== */
+
+.contacts {
+  padding: 100px 40px;
+  background-color: var(--black);
+}
+
+.contacts-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.contacts-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px;
+  line-height: 0.9;
+  letter-spacing: -3px;
+  color: var(--white);
+}
+
+.contacts-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.contact-link {
+  text-decoration: none;
+  color: var(--white);
+  font-size: 13px;
+  letter-spacing: 3px;
+  transition: color 0.2s;
+}
+
+.contact-link:hover {
+  color: var(--text-grey);
+}
+
+/* ========================
+   FOOTER
+======================== */
+
+footer {
+  background-color: var(--white);
+  padding: 60px 40px 40px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.footer-top {
+  margin-bottom: 60px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 40px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--text-grey);
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--black);
+}
+
+.footer-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px;
+  line-height: 1;
+  letter-spacing: -3px;
+  color: var(--black);
+  margin-bottom: 40px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-grey);
+  padding-top: 24px;
+  border-top: 1px solid #e8e8e8;
+}
+
+/* ========================
+   СТИЛИ ДЛЯ РЕАЛЬНЫХ ФОТО
+   Просто замени div на img
+   и добавь src="имя-фото.jpg"
+======================== */
+
+.img-tall {
+  width: 280px;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+.img-medium {
+  width: 220px;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.img-square {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.img-small {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  margin-top: 16px;
+}
+
+.img-run {
+  width: 160px;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+.img-gallery-big {
+  width: 400px;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+.img-gallery-mid {
+  width: 300px;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+.img-gallery-small {
+  width: 200px;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
